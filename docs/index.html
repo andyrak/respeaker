@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant Enclosures - Full Comparison</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a12 0%, #1a1a2e 50%, #0f1628 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #a855f7, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle { text-align: center; color: #666; margin-bottom: 15px; }
+        
+        /* Board Comparison Header */
+        .board-comparison {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .board-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .board-card h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .board-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .board-icon.lite { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .board-icon.xvf { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .board-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.85em;
+        }
+        .board-spec {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .spec-label { color: #888; }
+        .spec-value { color: #fff; font-weight: 500; }
+        
+        /* Design Grid */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .design-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .design-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .design-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-lite { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .badge-xvf { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .design-title { font-size: 1.3em; color: #fff; }
+        .design-shape { color: #888; font-size: 0.9em; }
+        
+        /* Visualization */
+        .viz-container {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            perspective: 800px;
+        }
+        
+        /* Cube Visualizations */
+        .cube-viz {
+            width: 100px;
+            height: 120px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(-25deg);
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: rotateX(-15deg) rotateY(-25deg) translateY(0); }
+            50% { transform: rotateX(-15deg) rotateY(-25deg) translateY(-8px); }
+        }
+        .cube-face {
+            position: absolute;
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            background: linear-gradient(135deg, rgba(25, 35, 55, 0.95), rgba(15, 25, 45, 0.95));
+            border-radius: 10px;
+        }
+        .cube-front { width: 100px; height: 100px; transform: translateZ(50px) translateY(10px); display: flex; align-items: center; justify-content: center; }
+        .cube-back { width: 100px; height: 100px; transform: translateZ(-50px) translateY(10px) rotateY(180deg); }
+        .cube-left { width: 100px; height: 100px; transform: translateX(-50px) translateY(10px) rotateY(-90deg); }
+        .cube-right { width: 100px; height: 100px; transform: translateX(50px) translateY(10px) rotateY(90deg); }
+        .cube-top { width: 100px; height: 100px; transform: translateY(-40px) rotateX(90deg); background: linear-gradient(135deg, rgba(40, 55, 75, 0.95), rgba(30, 45, 65, 0.95)); }
+        .cube-bottom { width: 100px; height: 100px; transform: translateY(110px) rotateX(-90deg); border-radius: 10px 10px 15px 15px; }
+        
+        .driver-grille {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: repeating-linear-gradient(90deg, #1a1a2e 0px, #1a1a2e 3px, #2a3a4e 3px, #2a3a4e 6px);
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Cylinder Visualizations */
+        .cylinder-viz {
+            width: 90px;
+            height: 140px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-12deg) rotateY(-15deg);
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        .cylinder-body {
+            width: 90px;
+            height: 110px;
+            background: linear-gradient(90deg, 
+                rgba(15, 25, 45, 0.95) 0%,
+                rgba(35, 50, 75, 0.95) 30%,
+                rgba(45, 65, 95, 0.95) 50%,
+                rgba(35, 50, 75, 0.95) 70%,
+                rgba(15, 25, 45, 0.95) 100%
+            );
+            border-radius: 45px / 15px;
+            position: absolute;
+            top: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.35);
+            box-shadow: inset -15px 0 30px rgba(0, 0, 0, 0.4);
+        }
+        .cylinder-top {
+            width: 90px;
+            height: 28px;
+            background: linear-gradient(135deg, rgba(55, 75, 105, 0.95), rgba(40, 55, 80, 0.95));
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            border: 2px solid rgba(0, 212, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotateX(70deg) translateY(-20px);
+        }
+        .cylinder-base {
+            width: 85px;
+            height: 25px;
+            background: linear-gradient(135deg, rgba(25, 35, 55, 0.9), rgba(15, 25, 45, 0.9));
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 2.5px;
+            border: 2px solid rgba(0, 212, 255, 0.25);
+            transform: rotateX(70deg) translateY(15px);
+        }
+        .sound-gap {
+            position: absolute;
+            bottom: 18px;
+            left: 0;
+            width: 90px;
+            height: 15px;
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.4) 30%, rgba(0, 212, 255, 0.6) 50%, rgba(0, 212, 255, 0.4) 70%, transparent 100%);
+            animation: soundPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes soundPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.9; } }
+        
+        /* Mic Array Indicators */
+        .mic-linear {
+            width: 45px;
+            height: 10px;
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+        }
+        .mic-circular {
+            width: 35px;
+            height: 35px;
+            border: 3px solid #a855f7;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+        }
+        .mic-circular::before, .mic-circular::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #a855f7;
+            border-radius: 50%;
+        }
+        .mic-circular::before { top: 2px; left: 50%; transform: translateX(-50%); }
+        .mic-circular::after { bottom: 2px; left: 50%; transform: translateX(-50%); }
+        .mic-circular .mic-side {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #a855f7;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .mic-circular .mic-side:first-child { left: 2px; }
+        .mic-circular .mic-side:last-child { right: 2px; }
+        
+        .led-ring {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border: 3px solid;
+            border-radius: 50%;
+            animation: ledCycle 4s ease-in-out infinite;
+        }
+        @keyframes ledCycle {
+            0%, 100% { border-color: #a855f7; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+            25% { border-color: #00d4ff; box-shadow: 0 0 12px rgba(0, 212, 255, 0.5); }
+            50% { border-color: #4ecdc4; box-shadow: 0 0 12px rgba(78, 205, 196, 0.5); }
+            75% { border-color: #ff6b6b; box-shadow: 0 0 12px rgba(255, 107, 107, 0.5); }
+        }
+        
+        /* Specs */
+        .specs-table {
+            width: 100%;
+            margin-top: 15px;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85em;
+        }
+        .spec-row:last-child { border-bottom: none; }
+        
+        /* Features */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .feature {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .feature-lite { background: rgba(78, 205, 196, 0.15); border-color: rgba(78, 205, 196, 0.3); }
+        .feature-xvf { background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.3); }
+        .feature-common { background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.2); }
+        
+        /* Best For */
+        .best-for {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            font-size: 0.85em;
+        }
+        .best-for strong { color: #00d4ff; }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #444;
+            margin-top: 40px;
+        }
+        code {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.8em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 700px) {
+            .board-comparison { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🔊 Voice Assistant Speaker Enclosures</h1>
+    <p class="subtitle">Complete Design Comparison: ReSpeaker Lite vs XVF3800</p>
+    
+    <!-- Board Comparison -->
+    <div class="board-comparison">
+        <div class="board-card">
+            <h3>
+                <div class="board-icon lite">📐</div>
+                ReSpeaker Lite
+            </h3>
+            <div class="board-specs">
+                <div class="board-spec"><span class="spec-label">Shape</span><span class="spec-value">Rectangular</span></div>
+                <div class="board-spec"><span class="spec-label">Size</span><span class="spec-value">35 × 86 mm</span></div>
+                <div class="board-spec"><span class="spec-label">Microphones</span><span class="spec-value">2 (linear)</span></div>
+                <div class="board-spec"><span class="spec-label">LEDs</span><span class="spec-value">1 × WS2812</span></div>
+                <div class="board-spec"><span class="spec-label">Pickup</span><span class="spec-value">~3m</span></div>
+                <div class="board-spec"><span class="spec-label">Price</span><span class="spec-value">~$25</span></div>
+            </div>
+        </div>
+        <div class="board-card">
+            <h3>
+                <div class="board-icon xvf">⭕</div>
+                ReSpeaker XVF3800
+            </h3>
+            <div class="board-specs">
+                <div class="board-spec"><span class="spec-label">Shape</span><span class="spec-value">Circular</span></div>
+                <div class="board-spec"><span class="spec-label">Size</span><span class="spec-value">~72mm diameter</span></div>
+                <div class="board-spec"><span class="spec-label">Microphones</span><span class="spec-value">4 (circular)</span></div>
+                <div class="board-spec"><span class="spec-label">LEDs</span><span class="spec-value">12 × WS2812 ring</span></div>
+                <div class="board-spec"><span class="spec-label">Pickup</span><span class="spec-value">~5m + beamforming</span></div>
+                <div class="board-spec"><span class="spec-label">Price</span><span class="spec-value">~$55</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Design Cards -->
+    <div class="designs-grid">
+        <!-- Lite Cube -->
+        <div class="design-card">
+            <div class="design-header">
+                <span class="design-badge badge-lite">Lite</span>
+                <div>
+                    <div class="design-title">Refined Cube</div>
+                    <div class="design-shape">Front-firing</div>
+                </div>
+            </div>
+            <div class="viz-container">
+                <div class="cube-viz">
+                    <div class="cube-face cube-front"><div class="driver-grille"></div></div>
+                    <div class="cube-face cube-back"></div>
+                    <div class="cube-face cube-left"></div>
+                    <div class="cube-face cube-right"></div>
+                    <div class="cube-face cube-top"><div class="mic-linear"></div></div>
+                    <div class="cube-face cube-bottom"></div>
+                </div>
+            </div>
+            <div class="specs-table">
+                <div class="spec-row"><span class="spec-label">Dimensions</span><span class="spec-value">120 × 120 × 145mm</span></div>
+                <div class="spec-row"><span class="spec-label">Volume</span><span class="spec-value">~1.1L</span></div>
+                <div class="spec-row"><span class="spec-label">Print Time</span><span class="spec-value">~14 hours</span></div>
+            </div>
+            <div class="features">
+                <span class="feature feature-common">Rounded edges</span>
+                <span class="feature feature-common">Chamfered base</span>
+                <span class="feature feature-lite">2-mic linear</span>
+            </div>
+            <div class="best-for"><strong>Best for:</strong> Desk use, directional listening</div>
+        </div>
+        
+        <!-- Lite Cylinder -->
+        <div class="design-card">
+            <div class="design-header">
+                <span class="design-badge badge-lite">Lite</span>
+                <div>
+                    <div class="design-title">Cylindrical Downfiring</div>
+                    <div class="design-shape">360° dispersion</div>
+                </div>
+            </div>
+            <div class="viz-container">
+                <div class="cylinder-viz">
+                    <div class="cylinder-top"><div class="mic-linear"></div></div>
+                    <div class="cylinder-body"></div>
+                    <div class="sound-gap"></div>
+                    <div class="cylinder-base"></div>
+                </div>
+            </div>
+            <div class="specs-table">
+                <div class="spec-row"><span class="spec-label">Dimensions</span><span class="spec-value">Ø125 × 175mm</span></div>
+                <div class="spec-row"><span class="spec-label">Volume</span><span class="spec-value">~1.0L</span></div>
+                <div class="spec-row"><span class="spec-label">Print Time</span><span class="spec-value">~18 hours</span></div>
+            </div>
+            <div class="features">
+                <span class="feature feature-common">Domed top</span>
+                <span class="feature feature-common">Sound gap</span>
+                <span class="feature feature-lite">Simple LED</span>
+            </div>
+            <div class="best-for"><strong>Best for:</strong> Room center, ambient sound</div>
+        </div>
+        
+        <!-- XVF3800 Cube -->
+        <div class="design-card">
+            <div class="design-header">
+                <span class="design-badge badge-xvf">XVF3800</span>
+                <div>
+                    <div class="design-title">Refined Cube</div>
+                    <div class="design-shape">Front-firing</div>
+                </div>
+            </div>
+            <div class="viz-container">
+                <div class="cube-viz">
+                    <div class="cube-face cube-front"><div class="driver-grille"></div></div>
+                    <div class="cube-face cube-back"></div>
+                    <div class="cube-face cube-left"></div>
+                    <div class="cube-face cube-right"></div>
+                    <div class="cube-face cube-top">
+                        <div class="mic-circular">
+                            <div class="mic-side"></div>
+                            <div class="mic-side" style="left:auto;right:2px"></div>
+                        </div>
+                        <div class="led-ring" style="width:55px;height:55px;"></div>
+                    </div>
+                    <div class="cube-face cube-bottom"></div>
+                </div>
+            </div>
+            <div class="specs-table">
+                <div class="spec-row"><span class="spec-label">Dimensions</span><span class="spec-value">130 × 130 × 150mm</span></div>
+                <div class="spec-row"><span class="spec-label">Volume</span><span class="spec-value">~1.2L</span></div>
+                <div class="spec-row"><span class="spec-label">Print Time</span><span class="spec-value">~16 hours</span></div>
+            </div>
+            <div class="features">
+                <span class="feature feature-xvf">4-mic circular</span>
+                <span class="feature feature-xvf">12 LED ring</span>
+                <span class="feature feature-xvf">Beamforming</span>
+            </div>
+            <div class="best-for"><strong>Best for:</strong> Noisy rooms, conference use</div>
+        </div>
+        
+        <!-- XVF3800 Cylinder - THE ULTIMATE -->
+        <div class="design-card" style="border: 2px solid rgba(168, 85, 247, 0.4); box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);">
+            <div class="design-header">
+                <span class="design-badge badge-xvf">XVF3800</span>
+                <div>
+                    <div class="design-title">Cylindrical Downfiring ⭐</div>
+                    <div class="design-shape">360° pickup + dispersion</div>
+                </div>
+            </div>
+            <div class="viz-container">
+                <div class="cylinder-viz">
+                    <div class="cylinder-top">
+                        <div class="led-ring"></div>
+                        <div class="mic-circular" style="width:25px;height:25px;position:absolute;">
+                            <div class="mic-side" style="width:4px;height:4px;"></div>
+                            <div class="mic-side" style="width:4px;height:4px;left:auto;right:1px;"></div>
+                        </div>
+                    </div>
+                    <div class="cylinder-body"></div>
+                    <div class="sound-gap"></div>
+                    <div class="cylinder-base"></div>
+                </div>
+            </div>
+            <div class="specs-table">
+                <div class="spec-row"><span class="spec-label">Dimensions</span><span class="spec-value">Ø130 × 180mm</span></div>
+                <div class="spec-row"><span class="spec-label">Volume</span><span class="spec-value">~1.1L</span></div>
+                <div class="spec-row"><span class="spec-label">Print Time</span><span class="spec-value">~20 hours</span></div>
+            </div>
+            <div class="features">
+                <span class="feature feature-xvf">Perfect match!</span>
+                <span class="feature feature-xvf">DoA indication</span>
+                <span class="feature feature-xvf">5m range</span>
+                <span class="feature feature-common">Premium look</span>
+            </div>
+            <div class="best-for"><strong>Best for:</strong> Echo Studio replacement, smart home hub</div>
+        </div>
+    </div>
+    
+    <footer>
+        <p style="color: #666; margin-bottom: 15px;">OpenSCAD Files for 3D Printing:</p>
+        <p>
+            <code>enclosure_lite_cube.scad</code> · 
+            <code>enclosure_lite_cylinder.scad</code>
+        </p>
+        <p style="margin-top: 10px;">
+            <code>enclosure_xvf3800_cube.scad</code> · 
+            <code>enclosure_xvf3800_cylinder.scad</code>
+        </p>
+    </footer>
+</body>
+</html>
